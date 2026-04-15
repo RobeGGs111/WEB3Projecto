@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTESTRESE - Escala de Estrés</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../style/styleRSS.css">
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="../page/index.html" class="brand">
+                <div class="brand-logo">NS</div>
+                <span class="brand-name">Notestreses</span>
+            </a>
+        </div>
+
+        <nav class="header-nav" aria-label="Principal">
+            <a href="../page/index.html">Inicio</a>
+            <a href="../page/page_tips.html">Consejos</a>
+            <a href="../page/rss.html" class="active">Test PSS</a>
+        </nav>
+
+        <div class="header-cta">
+            <a href="../page/registro.html">Registrarse</a>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <a href="../page/index.html"><i class="fas fa-home"></i> Inicio</a>
+        <a href="../page/page_tips.html"><i class="fas fa-lightbulb"></i> Consejos</a>
+        <a href="../page/rss.html"><i class="fas fa-clipboard-list"></i> Test PSS</a>
+        <a href="../page/registro.html"><i class="fas fa-user-plus"></i> Registrarse</a>
+    </div>
+
+    <div class="texto-guia">
+        <h2>Escala de Estrés Percibido (PSS)</h2>
+        <p>Las preguntas en esta escala hacen referencia a tus sentimientos y pensamientos durante el último mes. En cada caso, por favor indica con qué frecuencia te sentiste o pensaste de una cierta forma.</p>
+    </div>
+
+    <div class="legend-box">
+        <p>Opciones de respuesta:</p>
+        <div class="legend-items">
+            <span>0 = Nunca</span>
+            <span>1 = Casi nunca</span>
+            <span>2 = De vez en cuando</span>
+            <span>3 = A menudo</span>
+            <span>4 = Muy a menudo</span>
+        </div>
+    </div>
+
+    <form class="test-form" id="pssForm" action="#">
+        <div class="questions-grid" id="questionsContainer">
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar Resultados</button>
+    </form>
+
+    <footer>
+        <div class="pie-container">
+            <div class="footer-content brand-section">
+                <div class="footer-logo-container">
+                    <img src="../img/tecnm-blanco.png" alt="Logo TecNM" class="footer-logo">
+                    <div class="logo-text">
+                        <h2>TecNM</h2>
+                        <span class="institution-sub">Campus Sur de Guanajuato</span>
+                    </div>
+                </div>
+                <p class="address">
+                    Carretera Uriangato-Moroleón Km. 5.5<br>
+                    C.P. 38980, Uriangato, Gto. México
+                </p>
+            </div>
+
+            <div class="footer-content contact-section">
+                <h3>CONTACTO</h3>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:contacto@itsur.edu.mx">contacto@itsur.edu.mx</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <p>445-457-74 del 68 al 71</p>
+                </div>
+            </div>
+
+            <div class="footer-content social-section">
+                <h3>SÍGUENOS</h3>
+                <div class="social-buttons">
+                    <a href="#" class="btn-social fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn-social ig"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 TecNM Campus Sur de Guanajuato</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        menuBtn.addEventListener('click', () => {
+            const open = mobileDrawer.classList.toggle('open');
+            menuBtn.classList.toggle('active', open);
+            menuBtn.setAttribute('aria-expanded', open);
+            mobileDrawer.setAttribute('aria-hidden', !open);
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileDrawer.classList.remove('open');
+                menuBtn.classList.remove('active');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                mobileDrawer.setAttribute('aria-hidden', 'true');
+            });
+        });
+
+        const questions = [
+            "En el último mes, ¿con qué frecuencia ha estado afectado por algo que ha ocurrido inesperadamente?",
+            "En el último mes, ¿con qué frecuencia ha sentido que era incapaz de controlar las cosas importantes en su vida?",
+            "En el último mes, ¿con qué frecuencia se ha sentido nervioso o estresado?",
+            "En el último mes, ¿con qué frecuencia ha manejado con éxito los pequeños problemas irritantes de la vida?",
+            "En el último mes, ¿con qué frecuencia ha sentido que ha afrontado efectivamente los cambios importantes que han estado ocurriendo en su vida?",
+            "En el último mes, ¿con qué frecuencia ha estado seguro sobre su capacidad para manejar sus problemas personales?",
+            "En el último mes, ¿con qué frecuencia ha sentido que las cosas le van bien?",
+            "En el último mes, ¿con qué frecuencia ha sentido que no podía afrontar todas las cosas que tenía que hacer?",
+            "En el último mes, ¿con qué frecuencia ha podido controlar las dificultades de su vida?",
+            "En el último mes, ¿con qué frecuencia ha sentido que tenía el control de todo?",
+            "En el último mes, ¿con qué frecuencia ha estado enfadado porque las cosas que le han ocurrido estaban fuera de su control?",
+            "En el último mes, ¿con qué frecuencia ha pensado sobre las cosas que le quedan por hacer?",
+            "En el último mes, ¿con qué frecuencia ha podido controlar la forma de pasar el tiempo?",
+            "En el último mes, ¿con qué frecuencia ha sentido que las dificultades se acumulan tanto que no puede superarlas?"
+        ];
+
+        const container = document.getElementById('questionsContainer');
+
+        questions.forEach((q, index) => {
+            const qNum = index + 1;
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            card.innerHTML = `
+                <div class="question-text">${qNum}. ${q}</div>
+                <div class="options-container">
+                    ${[0, 1, 2, 3, 4].map(val => `
+                        <label class="radio-label">
+                            <input type="radio" name="q${qNum}" value="${val}" required>
+                            <span class="radio-custom">${val}</span>
+                        </label>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+</html>

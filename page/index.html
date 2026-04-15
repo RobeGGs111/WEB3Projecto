@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTESTRESE - INICIO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../style/styleIndex.css">
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="header-left">
+            <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <a href="../page/index.html" class="brand">
+                <div class="brand-logo">NS</div>
+                <span class="brand-name">Notestreses</span>
+            </a>
+        </div>
+
+        <nav class="header-nav" aria-label="Principal">
+            <a href="../page/index.html" class="active">Inicio</a>
+            <a href="../page/page_tips.html">Consejos</a>
+            <a href="../page/rss.html">Test PSS</a>
+        </nav>
+
+        <div class="header-cta">
+            <a href="../page/registro.html">Registrarse</a>
+        </div>
+    </header>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <a href="../page/index.html">
+            <i class="fas fa-home"></i>
+            Inicio
+        </a>
+        <a href="../page/page_tips.html">
+            <i class="fas fa-lightbulb"></i>
+            Consejos
+        </a>
+        <a href="../page/rss.html">
+            <i class="fas fa-clipboard-list"></i>
+            Test PSS
+        </a>
+        <a href="../page/registro.html">
+            <i class="fas fa-user-plus"></i>
+            Registrarse
+        </a>
+    </nav>
+
+    <main class="portada">
+        <div class="contenido-portada">
+            <h1>Descubre tu nivel de estrés</h1>
+            <div class="etiqueta-subtitulo">
+                <p>Notestreses: Mide, entiende y controla</p>
+            </div>
+            <p class="texto-descripcion">
+                Bienvenido a <strong>Notestreses</strong>, la plataforma diseñada para ayudarte a monitorear y gestionar tu nivel de estrés.<br><br>
+                Utilizamos un <strong>innovador modelo matemático</strong> para evaluar tus respuestas de manera precisa. Podrás guardar tu historial en el sistema para realizar un seguimiento continuo de tu bienestar, reconocer tus picos de estrés y tomar el control de tu salud mental.
+            </p>
+            <div class="botones-container">
+                <a href="../page/rss.html" class="boton-accion">Realizar Test</a>
+            </div>
+        </div>
+    </main>
+
+    <section class="informacion-estres">
+        <div class="contenedor-info">
+            <div class="tarjeta-info">
+                <i class="fas fa-brain icono-info"></i>
+                <h2>¿Qué es el Estrés?</h2>
+                <p>El estrés es la respuesta natural de tu cuerpo ante situaciones que percibe como amenazantes, desafiantes o demandantes. Esta alerta detona respuestas químicas diseñadas para mantenerte rápido, las cuales pueden acumularse si no se canalizan.</p>
+            </div>
+            
+            <div class="tarjeta-info">
+                <i class="fas fa-heartbeat icono-info"></i>
+                <h2>¿Por qué te Afecta?</h2>
+                <p>El estrés crónico mantiene tu cuerpo en un estado de emergencia constante. Esto poco a poco debilita el sistema inmunológico, altera el sueño, causa fatiga mental severa y puede derivar en problemas cardíacos o ansiedad a largo plazo.</p>
+            </div>
+            
+            <div class="tarjeta-info">
+                <i class="fas fa-chart-line icono-info"></i>
+                <h2>¿Por qué Medirlo?</h2>
+                <p>Lo que no se mide no se puede mejorar. Nuestro modelo matemático te dará visibilidad real sobre lo que sientes internamente. Obtendrás datos reales para detectar cuando debes detenerte y recuperar el verdadero equilibrio.</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="pie-container">
+            <div class="footer-content brand-section">
+                <div class="footer-logo-container">
+                    <img src="../img/tecnm-blanco.png" alt="TecNM Logo" class="footer-logo">
+                    <div class="logo-text">
+                        <p class="institution-name">TECNOLÓGICO</p>
+                        <p class="institution-sub">NACIONAL DE MÉXICO ®</p>
+                    </div>
+                </div>
+                <p class="address">Av. Educación Superior 2000, Col.<br>Juárez, Uriangato, Gto, C.P. 38982</p>
+            </div>
+
+            <div class="footer-content contact-section">
+                <h3>CONTACTO</h3>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:dpto_difusion@itsur.edu.mx">dpto_difusion@itsur.edu.mx</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <p>445-457-74 del 68 al 71</p>
+                </div>
+            </div>
+
+            <div class="footer-content social-section">
+                <h3>SÍGUENOS</h3>
+                <div class="social-buttons">
+                    <a href="#" class="btn-social fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn-social ig"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 TecNM Campus Sur de Guanajuato</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        menuBtn.addEventListener('click', () => {
+            const open = mobileDrawer.classList.toggle('open');
+            menuBtn.classList.toggle('active', open);
+            menuBtn.setAttribute('aria-expanded', open);
+            mobileDrawer.setAttribute('aria-hidden', !open);
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileDrawer.classList.remove('open');
+                menuBtn.classList.remove('active');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
+</html>
